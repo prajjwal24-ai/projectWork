@@ -26,7 +26,7 @@ function App() {
     return () => subscription.unsubscribe()
   }, [])
 
-  // Jab tak session check ho raha hai
+  // Jab tk session check ho raha hai
   if (loading) {
     return (
       <div className="min-h-screen bg-black flex items-center justify-center text-white">
@@ -35,7 +35,7 @@ function App() {
     )
   }
 
-  // Agar login nahi hai
+  // Agar login nhi hai
   if (!session) {
     return (
       <div className="min-h-screen bg-black flex items-center justify-center p-4">
@@ -53,7 +53,7 @@ function App() {
             theme="dark"
             providers={['google', 'github']}
             // Ensure redirect occurs back to 5174
-            redirectTo="http://localhost:5174/" 
+            redirectTo="window.location.origin" 
           />
         </div>
       </div>

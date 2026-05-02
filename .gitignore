@@ -22,3 +22,10 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Python / ML related
+.venv/
+venv/
+__pycache__/
+*.pyc
+.env
