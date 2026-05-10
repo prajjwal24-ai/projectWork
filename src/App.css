@@ -1,0 +1,21 @@
+/* Container ko flex banayenge */
+.supabase-auth-ui_ui-container {
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+/* Email/Password form ko sabse upar (Order 1) */
+.supabase-auth-ui_ui-form-container {
+  order: 1 !important;
+}
+
+/* Beech ka "OR" divider (Order 2) */
+.supabase-auth-ui_ui-divider {
+  order: 2 !important;
+  margin: 20px 0 !important;
+}
+
+/* Social buttons (Google/Github) sabse niche (Order 3) */
+.supabase-auth-ui_ui-button-container {
+  order: 3 !important;
+}
