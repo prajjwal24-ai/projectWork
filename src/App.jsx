@@ -26,7 +26,9 @@ function App() {
     return () => subscription.unsubscribe()
   }, [])
 
-  // Jab tk session check ho raha hai
+
+  // Jab tak session check ho raha hai
+
   if (loading) {
     return (
       <div className="min-h-screen bg-black flex items-center justify-center text-white">
@@ -35,12 +37,13 @@ function App() {
     )
   }
 
+
   // Agar login nhi hai
 if (!session) {
   return (
     <div className="min-h-screen bg-[#f0f5f6] flex items-center justify-center p-6 font-sans">
       {/* Main Card Container */}
-      <div className="w-full max-w-md bg-white p-8 rounded-[32px] shadow-[0_20px_50px_rgba(0,0,0,0.05)] border border-white/50">
+      <div className="w-full max-w-md bg-white p-8 rounded-xl shadow-[0_20px_50px_rgba(0,0,0,0.05)] border border-white/50">
         
         {/* Header Section */}
         <div className="mb-10 text-center">
@@ -124,6 +127,30 @@ if (!session) {
     </div>
   )
 }
+  // Agar login nahi hai
+  if (!session) {
+    return (
+      <div className="min-h-screen bg-black flex items-center justify-center p-4">
+        <div className="w-full max-w-md bg-[#1f3538] p-8 rounded-xl shadow-2xl border border-gray-800">
+          <h2 className="text-2xl font-bold text-white text-center mb-6">Login Page</h2>
+          <Auth
+            supabaseClient={supabase}
+            appearance={{ 
+              theme: ThemeSupa,
+              style: {
+                button: { borderRadius: '8px', borderColor: 'rgba(255,255,255,0.4)' },
+                input: { borderRadius: '8px', backgroundColor: '#222', color: 'white' },
+              }
+            }}
+            theme="dark"
+            providers={['google', 'github']}
+            // Ensure redirect occurs back to 5174
+            redirectTo="http://localhost:5174/" 
+          />
+        </div>
+      </div>
+    )
+  }
 
   // Agar login successful hai
   return (
